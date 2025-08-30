@@ -1,0 +1,157 @@
+/* Custom styles for the blog application */
+
+/* General styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Card animations */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* Button animations */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Search enhancements */
+.search-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.search-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    pointer-events: none;
+}
+
+.search-input {
+    position: relative;
+    z-index: 2;
+}
+
+.search-input:focus {
+    transform: scale(1.02);
+}
+
+/* Filter animations */
+.filter-select {
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Highlight animation */
+.highlight {
+    animation: highlightPulse 2s ease-in-out infinite;
+}
+
+@keyframes highlightPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* Loading animation */
+.loading-spinner {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Results animation */
+.card {
+    animation: slideInUp 0.5s ease;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dark mode enhancements */
+.dark-mode .search-container {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+.dark-mode .search-input {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.dark-mode .search-input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.dark-mode .filter-select {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .search-container {
+        padding: 1.5rem;
+    }
+    
+    .search-input {
+        font-size: 14px;
+        padding: 10px 40px 10px 15px;
+    }
+    
+    .filter-select {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
+
+/* Accessibility improvements */
+.search-input:focus,
+.filter-select:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .search-container,
+    .btn,
+    .loading-spinner {
+        display: none !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+} 
